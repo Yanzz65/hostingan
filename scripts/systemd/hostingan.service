@@ -1,0 +1,17 @@
+[Unit]
+Description=Hostingan web hosting control panel
+After=network-online.target mysql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hostingan
+Group=hostingan
+WorkingDirectory=/opt/hostingan
+EnvironmentFile=/opt/hostingan/backend/.env
+ExecStart=/usr/bin/node backend/src/index.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
